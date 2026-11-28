@@ -1,0 +1,21 @@
+name: assistant
+description: "An on-device assistant: a small chat model driving an app's tools through a plain JSON protocol; the on-device model (Gemma via LiteRT-LM) and its download."
+version: 0.1.0
+publish_to: none
+resolution: workspace
+environment:
+  sdk: ^3.14.0
+  flutter: ">=3.50.0"
+dependencies:
+  flutter:
+    sdk: flutter
+  mcp_server: any
+  skin: any
+  path_provider: ^2.1.6
+  flutter_edge_ai: ^2.7.2
+  flutter_edge_ai_litertlm: ^1.21.3
+  background_downloader: ^9.6.6
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0

@@ -1,0 +1,13 @@
+name: mcp_server
+description: "A small local MCP server (Streamable HTTP, JSON responses) so an AI can use an app's operations. Pure Dart, dart:io."
+version: 0.1.0
+publish_to: none
+resolution: workspace
+environment:
+  sdk: ^3.14.0
+dependencies:
+  shortcuts: any
+  skin: any
+dev_dependencies:
+  lints: ^6.0.0
+  test: ^1.25.6

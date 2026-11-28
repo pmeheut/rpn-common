@@ -1,0 +1,11 @@
+name: skin
+description: "Declarative calculator skin format: parsing, validation, layout resolution. Pure Dart."
+version: 0.1.0
+publish_to: none
+resolution: workspace
+environment:
+  sdk: ^3.14.0
+dependencies:
+dev_dependencies:
+  lints: ^6.0.0
+  test: ^1.25.6

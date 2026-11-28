@@ -1,0 +1,413 @@
+{
+ "formatVersion": 1,
+ "id": "woodstock-default",
+ "name": "Woodstock — default",
+ "models": [
+  "hp21",
+  "hp25",
+  "hp31e",
+  "hp32e"
+ ],
+ "colors": {
+  "body": "#3B3936",
+  "led": "#140405",
+  "ledInk": "#FF2A1A",
+  "ledGhost": "#1C0707",
+  "key": "#4C4F54",
+  "keyTop": "#5C6066",
+  "legend": "#FFFFFF",
+  "gold": "#F2B042",
+  "blue": "#8CC4F5",
+  "fKey": "#E9A53A",
+  "gKey": "#5598E0",
+  "shiftInk": "#111111",
+  "digitKey": "#6B6F76",
+  "digitKeyTop": "#7B7F86",
+  "panel": "#0B0303",
+  "panelInk": "#FF3B26",
+  "panelDim": "#B0483A",
+  "spiceKey": "#1E1D1C",
+  "spiceKeyTop": "#2B2A28",
+  "spiceLight": "#E2DDD0",
+  "spiceLightTop": "#EFEBE1",
+  "spiceInk": "#151515",
+  "spiceBlueInk": "#1D5CA6"
+ },
+ "keyStyles": {
+  "default": {
+   "face": "key",
+   "faceTop": "keyTop",
+   "legend": "legend",
+   "legendF": "gold",
+   "legendG": "blue",
+   "fSize": 1.0,
+   "gSize": 0.3,
+   "primarySize": 0.4,
+   "primarySizeLong": 0.3,
+   "fMax": 0.45
+  },
+  "digit": {
+   "face": "digitKey",
+   "faceTop": "digitKeyTop",
+   "legend": "legend",
+   "legendF": "gold",
+   "legendG": "blue",
+   "fSize": 1.0,
+   "gSize": 0.3,
+   "primarySize": 0.4,
+   "primarySizeLong": 0.3,
+   "fMax": 0.45
+  },
+  "f": {
+   "face": "fKey",
+   "legend": "shiftInk",
+   "legendF": "gold",
+   "legendG": "blue",
+   "fSize": 1.0,
+   "gSize": 0.3,
+   "primarySize": 0.4,
+   "primarySizeLong": 0.3,
+   "fMax": 0.45
+  },
+  "g": {
+   "face": "gKey",
+   "legend": "shiftInk",
+   "legendF": "gold",
+   "legendG": "blue",
+   "fSize": 1.0,
+   "gSize": 0.3,
+   "primarySize": 0.4,
+   "primarySizeLong": 0.3,
+   "fMax": 0.45
+  },
+  "spiceDark": {
+   "face": "spiceKey",
+   "faceTop": "spiceKeyTop",
+   "legend": "legend",
+   "legendF": "gold",
+   "legendG": "blue",
+   "fSize": 1.0,
+   "gSize": 0.3,
+   "primarySize": 0.4,
+   "primarySizeLong": 0.3,
+   "fMax": 0.45
+  },
+  "spiceLight": {
+   "face": "spiceLight",
+   "faceTop": "spiceLightTop",
+   "legend": "spiceInk",
+   "legendF": "gold",
+   "legendG": "spiceBlueInk",
+   "fSize": 1.0,
+   "gSize": 0.3,
+   "primarySize": 0.4,
+   "primarySizeLong": 0.3,
+   "fMax": 0.45
+  }
+ },
+ "keys": {
+  "14": {
+   "style": "f"
+  },
+  "15": {
+   "style": "g"
+  },
+  "42": {
+   "style": "digit"
+  },
+  "43": {
+   "style": "digit"
+  },
+  "44": {
+   "style": "digit"
+  },
+  "52": {
+   "style": "digit"
+  },
+  "53": {
+   "style": "digit"
+  },
+  "54": {
+   "style": "digit"
+  },
+  "62": {
+   "style": "digit"
+  },
+  "63": {
+   "style": "digit"
+  },
+  "64": {
+   "style": "digit"
+  },
+  "72": {
+   "style": "digit"
+  },
+  "73": {
+   "style": "digit"
+  }
+ },
+ "modelKeys": {
+  "hp21": {
+   "14": {
+    "style": "default"
+   }
+  },
+  "hp31e": {
+   "11": {
+    "style": "spiceDark"
+   },
+   "12": {
+    "style": "spiceDark"
+   },
+   "13": {
+    "style": "spiceDark"
+   },
+   "14": {
+    "style": "spiceDark"
+   },
+   "15": {
+    "style": "spiceDark"
+   },
+   "21": {
+    "style": "spiceDark"
+   },
+   "22": {
+    "style": "spiceDark"
+   },
+   "23": {
+    "style": "spiceDark"
+   },
+   "24": {
+    "style": "spiceDark"
+   },
+   "31": {
+    "style": "spiceDark"
+   },
+   "32": {
+    "style": "spiceDark"
+   },
+   "33": {
+    "style": "spiceDark"
+   },
+   "34": {
+    "style": "spiceDark"
+   },
+   "25": {
+    "style": "f"
+   },
+   "41": {
+    "style": "spiceLight"
+   },
+   "42": {
+    "style": "spiceLight"
+   },
+   "43": {
+    "style": "spiceLight"
+   },
+   "44": {
+    "style": "spiceLight"
+   },
+   "51": {
+    "style": "spiceLight"
+   },
+   "52": {
+    "style": "spiceLight"
+   },
+   "53": {
+    "style": "spiceLight"
+   },
+   "54": {
+    "style": "spiceLight"
+   },
+   "61": {
+    "style": "spiceLight"
+   },
+   "62": {
+    "style": "spiceLight"
+   },
+   "63": {
+    "style": "spiceLight"
+   },
+   "64": {
+    "style": "spiceLight"
+   },
+   "71": {
+    "style": "spiceLight"
+   },
+   "72": {
+    "style": "spiceLight"
+   },
+   "73": {
+    "style": "spiceLight"
+   },
+   "74": {
+    "style": "spiceLight"
+   }
+  },
+  "hp32e": {
+   "11": {
+    "style": "spiceDark"
+   },
+   "12": {
+    "style": "spiceDark"
+   },
+   "13": {
+    "style": "spiceDark"
+   },
+   "14": {
+    "style": "f"
+   },
+   "15": {
+    "style": "g"
+   },
+   "21": {
+    "style": "spiceDark"
+   },
+   "22": {
+    "style": "spiceDark"
+   },
+   "23": {
+    "style": "spiceDark"
+   },
+   "24": {
+    "style": "spiceDark"
+   },
+   "25": {
+    "style": "spiceDark"
+   },
+   "31": {
+    "style": "spiceDark"
+   },
+   "32": {
+    "style": "spiceDark"
+   },
+   "33": {
+    "style": "spiceDark"
+   },
+   "34": {
+    "style": "spiceDark"
+   },
+   "41": {
+    "style": "spiceLight"
+   },
+   "42": {
+    "style": "spiceLight"
+   },
+   "43": {
+    "style": "spiceLight"
+   },
+   "44": {
+    "style": "spiceLight"
+   },
+   "51": {
+    "style": "spiceLight"
+   },
+   "52": {
+    "style": "spiceLight"
+   },
+   "53": {
+    "style": "spiceLight"
+   },
+   "54": {
+    "style": "spiceLight"
+   },
+   "61": {
+    "style": "spiceLight"
+   },
+   "62": {
+    "style": "spiceLight"
+   },
+   "63": {
+    "style": "spiceLight"
+   },
+   "64": {
+    "style": "spiceLight"
+   },
+   "71": {
+    "style": "spiceLight"
+   },
+   "72": {
+    "style": "spiceLight"
+   },
+   "73": {
+    "style": "spiceLight"
+   },
+   "74": {
+    "style": "spiceLight"
+   }
+  }
+ },
+ "keyboards": {
+  "woodstock": {
+   "grid": [
+    "11 11 11 11 12 12 12 12 13 13 13 13 14 14 14 14 15 15 15 15",
+    "21 21 21 21 22 22 22 22 23 23 23 23 24 24 24 24 25 25 25 25",
+    "31 31 31 31 31 31 31 31 32 32 32 32 33 33 33 33 34 34 34 34",
+    "41 41 41 41 41 42 42 42 42 42 43 43 43 43 43 44 44 44 44 44",
+    "51 51 51 51 51 52 52 52 52 52 53 53 53 53 53 54 54 54 54 54",
+    "61 61 61 61 61 62 62 62 62 62 63 63 63 63 63 64 64 64 64 64",
+    "71 71 71 71 71 72 72 72 72 72 73 73 73 73 73 74 74 74 74 74"
+   ],
+   "keyAspect": 0.34,
+   "labelStrip": 0.9,
+   "labelMin": 23,
+   "gap": 0.3
+  }
+ },
+ "variants": [
+  {
+   "id": "phone-upright",
+   "when": {
+    "minAspect": 1.25
+   },
+   "padding": [
+    12,
+    10,
+    12,
+    8
+   ],
+   "layout": {
+    "type": "column",
+    "gap": 10,
+    "children": [
+     {
+      "type": "display",
+      "minFraction": 0.32
+     },
+     {
+      "type": "keyboard",
+      "keyboard": "woodstock",
+      "maxFraction": 0.68,
+      "maxKeyWidth": 32
+     }
+    ]
+   }
+  },
+  {
+   "id": "large-screen",
+   "padding": [
+    12,
+    10,
+    12,
+    8
+   ],
+   "layout": {
+    "type": "column",
+    "gap": 10,
+    "children": [
+     {
+      "type": "display",
+      "minFraction": 0.32
+     },
+     {
+      "type": "keyboard",
+      "keyboard": "woodstock",
+      "maxKeyWidth": 32,
+      "maxFraction": 0.68
+     }
+    ]
+   },
+   "maxWidthRatio": 0.8
+  }
+ ]
+}

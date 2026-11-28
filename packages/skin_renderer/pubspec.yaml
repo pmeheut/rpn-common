@@ -1,0 +1,28 @@
+name: skin_renderer
+description: "Flutter renderer for resolved skins and display models; hit-testing."
+version: 0.1.0
+publish_to: none
+resolution: workspace
+environment:
+  sdk: ^3.14.0
+  flutter: ">=3.50.0"
+dependencies:
+  flutter:
+    sdk: flutter
+  skin: any
+  shortcuts: any
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+flutter:
+  # A fallback for the key legends' symbols (ˣ ↓ ≷ ▲ x̄ …), so no platform
+  # draws a box: a subset of DejaVu Sans (fonts/LICENSE-DejaVu.txt).
+  fonts:
+    - family: RpnSymbols
+      fonts:
+        - asset: fonts/DejaVuSans-symbols.ttf
+        - asset: fonts/DejaVuSans-Bold-symbols.ttf
+          weight: 700
+  assets:
+    - fonts/LICENSE-DejaVu.txt

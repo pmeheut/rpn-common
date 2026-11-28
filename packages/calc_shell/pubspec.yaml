@@ -1,0 +1,23 @@
+name: calc_shell
+description: "The common app chrome of the RPN apps: app identity, MENU page header, feedback form, About page (themes and MENU to follow). Nothing app- or model-specific."
+version: 0.1.0
+publish_to: none
+resolution: workspace
+environment:
+  sdk: ^3.14.0
+  flutter: ">=3.50.0"
+dependencies:
+  flutter:
+    sdk: flutter
+  material_ui: ^1.1.0
+  # By path, so the apps need no override of their own for it.
+  rpn_menu_bar:
+    path: ../rpn_menu_bar
+  skin: any
+  shortcuts: any
+  skin_renderer: any
+  url_launcher: ^6.3.1
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0

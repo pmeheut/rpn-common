@@ -1,0 +1,14 @@
+name: rpn_common_workspace
+publish_to: none
+environment:
+  sdk: ^3.14.0
+workspace:
+  - packages/assistant
+  - packages/calc_shell
+  - packages/mcp_server
+  - packages/rpn_menu_bar
+  - packages/shortcuts
+  - packages/skin
+  - packages/skin_renderer
+dev_dependencies:
+  lints: ^6.0.0

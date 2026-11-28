@@ -1,0 +1,179 @@
+{
+ "formatVersion": 1,
+ "id": "pioneer-32sii",
+ "name": "Pioneer 32SII — default",
+ "models": [
+  "hp32sii"
+ ],
+ "colors": {
+  "body": "#2A2826",
+  "lcd": "#BFC6B4",
+  "lcdInk": "#20241C",
+  "lcdDim": "#7A8070",
+  "key": "#3A3836",
+  "keyTop": "#46433F",
+  "legend": "#F2F2EE",
+  "gold": "#F0923A",
+  "blue": "#72B6E6",
+  "fKey": "#E5822A",
+  "gKey": "#4E9AD6",
+  "shiftInk": "#000000"
+ },
+ "keyStyles": {
+  "default": {
+   "gAbove": true,
+   "face": "key",
+   "faceTop": "keyTop",
+   "legend": "legend",
+   "legendF": "gold",
+   "legendG": "blue"
+  },
+  "f": {
+   "face": "fKey",
+   "legend": "shiftInk",
+   "legendF": "gold",
+   "legendG": "blue"
+  },
+  "g": {
+   "face": "gKey",
+   "legend": "shiftInk",
+   "legendF": "gold",
+   "legendG": "blue"
+  }
+ },
+ "keys": {
+  "23": {
+   "style": "f"
+  },
+  "28": {
+   "style": "g"
+  }
+ },
+ "keyboards": {
+  "classic": {
+   "grid": [
+    "1 1 1 1 1 2 2 2 2 2 3 3 3 3 3 4 4 4 4 4 5 5 5 5 5 6 6 6 6 6",
+    "7 7 7 7 7 8 8 8 8 8 9 9 9 9 9 10 10 10 10 10 11 11 11 11 11 12 12 12 12 12",
+    "13 13 13 13 13 13 13 13 13 13 14 14 14 14 14 15 15 15 15 15 16 16 16 16 16 17 17 17 17 17",
+    "18 18 18 18 18 18 19 19 19 19 19 19 20 20 20 20 20 20 21 21 21 21 21 21 22 22 22 22 22 22",
+    "23 23 23 23 23 23 24 24 24 24 24 24 25 25 25 25 25 25 26 26 26 26 26 26 27 27 27 27 27 27",
+    "28 28 28 28 28 28 29 29 29 29 29 29 30 30 30 30 30 30 31 31 31 31 31 31 32 32 32 32 32 32",
+    "33 33 33 33 33 33 34 34 34 34 34 34 35 35 35 35 35 35 36 36 36 36 36 36 37 37 37 37 37 37"
+   ],
+   "keyAspect": 0.2,
+   "labelStrip": 1.1,
+   "labelMin": 11,
+   "gap": 0.3
+  }
+ },
+ "variants": [
+  {
+   "id": "tablet",
+   "when": {
+    "formFactors": [
+     "tablet"
+    ]
+   },
+   "padding": [
+    16,
+    12,
+    16,
+    10
+   ],
+   "layout": {
+    "type": "column",
+    "gap": 14,
+    "children": [
+     {
+      "type": "display",
+      "minFraction": 0.2
+     },
+     {
+      "type": "keyboard",
+      "keyboard": "classic",
+      "maxKeyWidth": 22.0,
+      "maxFraction": 0.78
+     }
+    ]
+   }
+  },
+  {
+   "id": "phone-upright",
+   "when": {
+    "minAspect": 1.2
+   },
+   "padding": [
+    10,
+    8,
+    10,
+    6
+   ],
+   "layout": {
+    "type": "column",
+    "gap": 10,
+    "children": [
+     {
+      "type": "display",
+      "minFraction": 0.18
+     },
+     {
+      "type": "keyboard",
+      "keyboard": "classic",
+      "maxFraction": 0.8
+     }
+    ]
+   }
+  },
+  {
+   "id": "sideways",
+   "when": {
+    "maxAspect": 0.8
+   },
+   "padding": [
+    10,
+    8,
+    10,
+    6
+   ],
+   "layout": {
+    "type": "row",
+    "gap": 16,
+    "children": [
+     {
+      "type": "display"
+     },
+     {
+      "type": "keyboard",
+      "keyboard": "classic",
+      "maxKeyWidth": 18.0
+     }
+    ]
+   }
+  },
+  {
+   "id": "large-screen",
+   "padding": [
+    10,
+    8,
+    10,
+    6
+   ],
+   "layout": {
+    "type": "column",
+    "gap": 10,
+    "children": [
+     {
+      "type": "display",
+      "minFraction": 0.26
+     },
+     {
+      "type": "keyboard",
+      "keyboard": "classic",
+      "maxKeyWidth": 20.0,
+      "maxFraction": 0.72
+     }
+    ]
+   }
+  }
+ ]
+}
