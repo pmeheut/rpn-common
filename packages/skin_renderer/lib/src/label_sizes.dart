@@ -244,8 +244,9 @@ List<String> drawnLabelProblems(
   double widthOf(String text, double size) {
     final p = TextPainter(
       text: TextSpan(
-        // The bar over x̄ is drawn apart; the letter alone is as wide.
-        text: text.replaceAll('\u0304', ''),
+        // The bar over x̄ (hat over x̂) is drawn apart; the letter alone is
+        // as wide.
+        text: text.replaceAll('\u0304', '').replaceAll('\u0302', ''),
         style: TextStyle(
           fontSize: size,
           fontWeight: FontWeight.w600,

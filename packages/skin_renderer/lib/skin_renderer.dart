@@ -202,7 +202,7 @@ class SkinView extends StatelessWidget {
         final above = layoutAboveLabels(r, skin, legends, (text, size) {
           final p = TextPainter(
             text: TextSpan(
-              text: text.replaceAll('\u0304', ''),
+              text: _withoutDrawnMarks(text),
               style: base.merge(
                 TextStyle(fontSize: size, fontWeight: FontWeight.w600),
               ),
@@ -570,13 +570,15 @@ class _KeyViewState extends State<_KeyView> {
 
 /// A legend as text; a letter followed by a combining macron (x̄) gets a
 /// bar drawn centred over it, since fonts place that mark unreliably (in
-/// the macOS system font it sits off to the right).
+/// the macOS system font it sits off to the right). A combining circumflex
+/// (x̂) gets a drawn hat the same way: the bundled symbol font has the mark
+/// but not the letter, so the pair showed as a missing-glyph box.
 ///
 /// The Text gets the style too: a line holding only a barred letter (a
 /// WidgetSpan, no text run) otherwise takes its height from the default text
 /// style (14 px), and on a small key that squeezed the main legend (x̄ under
 /// 0 on a small folded phone: the 0 drawn at a third of its size).
-Widget legendText(String text, TextStyle style) => text.contains(_macron)
+Widget legendText(String text, TextStyle style) => _marked(text)
     ? Text.rich(
         TextSpan(style: style, children: legendSpans(text, style)),
         style: style,
@@ -585,19 +587,20 @@ Widget legendText(String text, TextStyle style) => text.contains(_macron)
 
 /// [text] as spans for a [TextSpan] in [style]; see [legendText].
 List<InlineSpan> legendSpans(String text, TextStyle style) {
-  if (!text.contains(_macron)) return [TextSpan(text: text)];
+  if (!_marked(text)) return [TextSpan(text: text)];
   final out = <InlineSpan>[];
   final chars = text.characters.toList();
   final plain = StringBuffer();
   for (final c in chars) {
-    if (c.length > 1 && c.endsWith(_macron)) {
+    final mark = c.length > 1 ? c.substring(c.length - 1) : '';
+    if (mark == _macron || mark == _hat) {
       if (plain.isNotEmpty) out.add(TextSpan(text: plain.toString()));
       plain.clear();
       out.add(
         WidgetSpan(
           alignment: PlaceholderAlignment.baseline,
           baseline: TextBaseline.alphabetic,
-          child: _Barred(c.substring(0, c.length - 1), style),
+          child: _Barred(c.substring(0, c.length - 1), style, mark == _hat),
         ),
       );
     } else {
@@ -609,23 +612,32 @@ List<InlineSpan> legendSpans(String text, TextStyle style) {
 }
 
 const _macron = '\u0304';
+const _hat = '\u0302';
+
+bool _marked(String text) => text.contains(_macron) || text.contains(_hat);
+
+/// [text] without the marks drawn apart: the letter alone is as wide.
+String _withoutDrawnMarks(String text) =>
+    text.replaceAll(_macron, '').replaceAll(_hat, '');
 
 class _Barred extends StatelessWidget {
-  const _Barred(this.char, this.style);
+  const _Barred(this.char, this.style, [this.hat = false]);
   final String char;
   final TextStyle style;
+  final bool hat;
 
   @override
   Widget build(BuildContext context) => CustomPaint(
-    foregroundPainter: _BarPainter(char, style),
+    foregroundPainter: _BarPainter(char, style, hat),
     child: Text(char, style: style),
   );
 }
 
 class _BarPainter extends CustomPainter {
-  _BarPainter(this.char, this.style);
+  _BarPainter(this.char, this.style, this.hat);
   final String char;
   final TextStyle style;
+  final bool hat;
 
   @override
   void paint(Canvas canvas, Size size) {
@@ -646,14 +658,32 @@ class _BarPainter extends CustomPainter {
     final lower = char.toLowerCase() == char && char.toUpperCase() != char;
     final y = baseline - em * (lower ? 0.6 : 0.8);
     final t = em * 0.08;
+    final paint = Paint()..color = style.color ?? const Color(0xFF000000);
+    if (hat) {
+      // A circumflex: two strokes meeting above the letter's middle.
+      // Its feet just above the letter, as close as a font's ŷ.
+      final w = size.width, foot = y + em * 0.06, top = foot - em * 0.15;
+      canvas.drawPath(
+        Path()
+          ..moveTo(w * 0.2, foot)
+          ..lineTo(w * 0.5, top)
+          ..lineTo(w * 0.8, foot),
+        paint
+          ..style = PaintingStyle.stroke
+          ..strokeWidth = t
+          ..strokeJoin = StrokeJoin.miter,
+      );
+      return;
+    }
     canvas.drawRect(
       Rect.fromLTRB(size.width * 0.1, y - t, size.width * 0.9, y),
-      Paint()..color = style.color ?? const Color(0xFF000000),
+      paint,
     );
   }
 
   @override
-  bool shouldRepaint(_BarPainter old) => old.char != char || old.style != style;
+  bool shouldRepaint(_BarPainter old) =>
+      old.char != char || old.style != style || old.hat != hat;
 }
 
 /// A bracket heading: its word centred in the band, a line on each side

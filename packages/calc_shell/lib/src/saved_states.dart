@@ -104,7 +104,8 @@ class SavedStatesScreen extends StatefulWidget {
 
   final SavedStates states;
 
-  /// The calculator's state as it is now (saved first).
+  /// The calculator's state as it is now (saved first). It may throw a FileSystemException when
+  /// the state cannot be read; nothing is saved then, and the reason is shown.
   final Map<String, Object?> Function() current;
 
   /// Replaces the calculators by a saved state.
@@ -194,8 +195,9 @@ class _SavedStatesScreenState extends State<SavedStatesScreen> {
   Future<void> _saveCurrent() async {
     final name = await _newName('Save the current state as');
     if (name == null) return;
-    final state = widget.current();
-    _files(() => s.save(name, state));
+    // Inside _files: current() may fail too (an app that cannot write its state throws a
+    // FileSystemException), and is then reported like a failed save instead of escaping.
+    _files(() => s.save(name, widget.current()));
   }
 
   Future<void> _load(String name) async {
