@@ -148,6 +148,14 @@ final Map<String, List<Chord>> shortcutTable = Map.unmodifiable(
     '1/x': [Chord('\\'), Chord(':')],
     '%': [Chord('%')],
     'DSP': [Chord('k')],
+    // Time value of money (12C, Classic's financial models): capitals, as
+    // every lower-case letter is taken. N, I, P, M and V were free in every
+    // app (2026-11-30); a capital nothing claims falls back to its lower case.
+    'n': [Chord('N')],
+    'i': [Chord('I')],
+    'PV': [Chord('P')],
+    'PMT': [Chord('M')],
+    'FV': [Chord('V')],
   },
 );
 

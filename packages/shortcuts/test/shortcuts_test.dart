@@ -171,4 +171,32 @@ void main() {
     expect(menuBarUse(altF4, 'windows'), 'Exit');
     expect(menuBarUse(altF4, 'macos'), isNull);
   });
+
+  test('the financial keys are capitals: N, I, P, M, V', () {
+    final fin = ShortcutMap.fromLegends(
+      [
+        k('11', 'n', 'AMORT', '12×'),
+        k('12', 'i', 'INT', '12÷'),
+        k('13', 'PV'),
+        k('14', 'PMT'),
+        k('15', 'FV'),
+        k('16', 'CHS'),
+        k('42', 'f'),
+        k('43', 'g'),
+      ],
+      fKey: '42',
+      gKey: '43',
+    );
+    expect(fin.pressesFor(const Chord('N')), ['11']);
+    expect(fin.pressesFor(const Chord('I')), ['12']);
+    expect(fin.pressesFor(const Chord('P')), ['13']);
+    expect(fin.pressesFor(const Chord('M')), ['14']);
+    expect(fin.pressesFor(const Chord('V')), ['15']);
+    // Lower case n stays CHS; the hints show the capitals.
+    expect(fin.pressesFor(const Chord('n')), ['16']);
+    expect(fin.hintFor('11')?.label, '⇧N');
+    expect(fin.hintFor('14')?.label, '⇧M');
+    // Without the financial keys a capital still falls back (N is CHS).
+    expect(m.pressesFor(const Chord('N')), ['16']);
+  });
 }
