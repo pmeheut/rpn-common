@@ -5,6 +5,7 @@ import 'package:flutter/foundation.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'app_info.dart';
+import 'feedback_replies.dart';
 import 'page_header.dart';
 
 String get _osVersion => kIsWeb ? '' : Platform.operatingSystemVersion;
@@ -24,6 +25,7 @@ Map<String, Object?> feedbackReport(
   String? email,
   required String calculator,
   Map<String, Object?>? state,
+  String? replyToken,
 }) => {
   'app': app.id,
   // The server keeps one version field: '1.0.0', or '1.0.0+42' with a build.
@@ -36,6 +38,7 @@ Map<String, Object?> feedbackReport(
   'message': message,
   if (email != null && email.isNotEmpty) 'email': email,
   'state': ?state,
+  'replyToken': ?replyToken,
 };
 
 /// The server's answer (413) when the attached state is over its limit.
@@ -76,7 +79,8 @@ Future<String?> sendFeedback(
 /// optionally the calculator's state (stack, registers, program).
 ///
 /// [calculator] names the model in use ('HP-15C'); [state] gives its state
-/// when the user ticks the box.
+/// when the user ticks the box. With [replies], the report carries a reply
+/// code so that an answer can reach the app (see [FeedbackReplies]).
 ///
 /// [context] must be the calculator screen's, not the MENU sheet's: a sheet
 /// closed before this call leaves its context unmounted (see [navigatorFor]).
@@ -85,10 +89,15 @@ Future<void> showFeedback(
   required AppInfo app,
   required String calculator,
   required Map<String, Object?> Function() state,
+  FeedbackReplies? replies,
 }) => navigatorFor(context, 'showFeedback').push(
   MaterialPageRoute<void>(
-    builder: (context) =>
-        _FeedbackPage(app: app, calculator: calculator, state: state),
+    builder: (context) => _FeedbackPage(
+      app: app,
+      calculator: calculator,
+      state: state,
+      replies: replies,
+    ),
   ),
 );
 
@@ -97,10 +106,12 @@ class _FeedbackPage extends StatefulWidget {
     required this.app,
     required this.calculator,
     required this.state,
+    this.replies,
   });
   final AppInfo app;
   final String calculator;
   final Map<String, Object?> Function() state;
+  final FeedbackReplies? replies;
 
   @override
   State<_FeedbackPage> createState() => _FeedbackPageState();
@@ -111,6 +122,17 @@ class _FeedbackPageState extends State<_FeedbackPage> {
   final _email = TextEditingController();
   bool _withState = false, _sending = false;
   String? _error;
+
+  /// Earlier conversations, and those with an unread answer: read once.
+  late final int _earlier = _safe(() => widget.replies?.load().length ?? 0);
+  late final int _unread = _safe(() => widget.replies?.unread ?? 0);
+  static int _safe(int Function() f) {
+    try {
+      return f();
+    } catch (_) {
+      return 0;
+    }
+  }
 
   @override
   void dispose() {
@@ -154,14 +176,17 @@ class _FeedbackPageState extends State<_FeedbackPage> {
       _sending = true;
       _error = null;
     });
+    final token = widget.replies == null ? null : FeedbackReplies.newToken();
+    final message = _message.text.trim();
     final problem = await sendFeedback(
       widget.app,
       feedbackReport(
         widget.app,
-        message: _message.text.trim(),
+        message: message,
         email: _email.text.trim(),
         calculator: widget.calculator,
         state: state,
+        replyToken: token,
       ),
     );
     if (!mounted) return;
@@ -170,6 +195,11 @@ class _FeedbackPageState extends State<_FeedbackPage> {
       return;
     }
     if (problem == null) {
+      if (token != null) {
+        try {
+          widget.replies!.recordSent(token, message, widget.calculator);
+        } catch (_) {} // sent all the same; only the in-app answer is lost
+      }
       Navigator.of(context).pop();
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(content: Text('Feedback sent. Thank you.')),
@@ -213,10 +243,12 @@ class _FeedbackPageState extends State<_FeedbackPage> {
               controller: _email,
               keyboardType: TextInputType.emailAddress,
               autocorrect: false,
-              decoration: const InputDecoration(
-                border: OutlineInputBorder(),
+              decoration: InputDecoration(
+                border: const OutlineInputBorder(),
                 labelText: 'E-mail (optional)',
-                helperText: 'Only if you want an answer',
+                helperText: widget.replies == null
+                    ? 'Only if you want an answer'
+                    : 'Only if you want the answer by e-mail too',
               ),
             ),
             const SizedBox(height: 8),
@@ -233,9 +265,25 @@ class _FeedbackPageState extends State<_FeedbackPage> {
             Text(
               'Also sent: the app version, the system ($_platform '
               '$_osVersion) and the calculator in use. Stored on '
-              'rpnclassic.xyz (in the EU), read by the developer, AI-sorted.',
+              'rpnclassic.xyz (in the EU), read by the developer, AI-sorted.'
+              '${widget.replies == null ? '' : ' An answer comes back here in the app, '
+                        'with or without an e-mail address.'}',
               style: Theme.of(context).textTheme.bodySmall,
             ),
+            if (widget.replies case final r? when _earlier > 0)
+              Align(
+                alignment: Alignment.centerLeft,
+                child: TextButton(
+                  style: TextButton.styleFrom(padding: EdgeInsets.zero),
+                  onPressed: () =>
+                      showFeedbackAnswers(context, app: widget.app, replies: r),
+                  child: Text(
+                    _unread > 0
+                        ? 'Your earlier feedback: a new answer'
+                        : 'Your earlier feedback and its answers',
+                  ),
+                ),
+              ),
             Align(
               alignment: Alignment.centerLeft,
               child: TextButton(

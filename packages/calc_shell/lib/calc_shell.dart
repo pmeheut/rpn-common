@@ -11,6 +11,7 @@ export 'src/menu_theme.dart';
 export 'src/model_picker.dart';
 export 'src/app_info.dart';
 export 'src/feedback.dart';
+export 'src/feedback_replies.dart';
 export 'src/help.dart';
 export 'src/key_tap.dart';
 export 'src/page_header.dart';
