@@ -181,6 +181,7 @@ Future<void> showMenuSheet(
   await showModalBottomSheet<void>(
     context: context,
     isScrollControlled: true,
+    useSafeArea: true,
     builder: (context) => MenuSheet(
       entries: entries,
       listenable: listenable,
